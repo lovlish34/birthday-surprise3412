@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>64 Wishes For My Love 💖</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3);
+    text-align:center;
+    color:white;
+}
+
+h1{
+    padding-top:20px;
+}
+
+#numbers{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    gap:10px;
+    padding:20px;
+}
+
+button{
+    padding:10px;
+    border:none;
+    border-radius:12px;
+    background:white;
+    color:#ff4d6d;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff4d6d;
+    color:white;
+}
+
+#wishBox{
+    margin:20px;
+    font-size:18px;
+    font-weight:bold;
+    min-height:60px;
+}
+
+#photosSection{
+    display:none;
+    padding:20px;
+}
+
+.photo-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap:10px;
+}
+
+.photo-grid img{
+    width:100%;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.photo-grid img:hover{
+    transform:scale(1.05);
+}
+
+#fullscreen{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.9);
+    justify-content:center;
+    align-items:center;
+}
+
+#fullscreen img{
+    max-width:90%;
+    max-height:90%;
+    border-radius:20px;
+}
+
+.closeBtn{
+    position:absolute;
+    top:20px;
+    right:30px;
+    font-size:30px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>64 Cute Wishes Just For You 💕</h1>
+
+<!-- 🎵 Punjabi Song -->
+<audio id="bgMusic" loop>
+    <source src="dilnu.mp3" type="audio/mpeg">
+</audio>
+
+<button onclick="playMusic()" style="margin-top:10px;">
+🎵 Play Dil Nu
+</button>
+
+<br><br>
+
+<button onclick="showPhotos()">📸 See My Favourite Girl</button>
+
+<div id="numbers"></div>
+<div id="wishBox"></div>
+
+<div id="photosSection">
+    <h2>My Beautiful Girl 💖</h2>
+    <div class="photo-grid">
+
+        <img src="photo1.jpg">
+        <img src="photo2.jpg">
+        <img src="photo3.jpg">
+        <img src="photo4.jpg">
+        <img src="photo5.jpg">
+        <img src="photo6.jpg">
+        <img src="photo7.jpg">
+        <img src="photo8.jpg">
+        <img src="photo9.jpg">
+        <img src="photo10.jpg">
+        <img src="photo11.jpg">
+        <img src="photo12.jpg">
+        <img src="photo13.jpg">
+        <img src="photo14.jpg">
+        <img src="photo15.jpg">
+        <img src="photo16.jpg">
+        <img src="photo17.jpg">
+        <img src="photo18.jpg">
+        <img src="photo19.jpg">
+        <img src="photo20.jpg">
+        <img src="photo21.jpg">
+        <img src="photo22.jpg">
+        <img src="photo23.jpg">
+        <img src="photo24.jpg">
+        <img src="photo25.jpg">
+        <img src="photo26.jpg">
+        <img src="photo27.jpg">
+        <img src="photo28.jpg">
+        <img src="photo29.jpg">
+        <img src="photo30.jpg">
+        <img src="photo31.jpg">
+        <img src="photo32.jpg">
+        <img src="photo33.jpg">
+        <img src="photo34.jpg">
+
+    </div>
+</div>
+
+<div id="fullscreen">
+    <span class="closeBtn" onclick="closeFullscreen()">✖</span>
+    <img id="fullImg">
+</div>
+
+<script>
+
+function playMusic(){
+    document.getElementById("bgMusic").play();
+}
+
+const wishes = [
+"You make the world brighter just by being in it.",
+"Your smile is my favorite sunshine.",
+"You deserve happiness that never fades.",
+"I’m proud of the strong person you’re becoming.",
+"Your kindness makes everything better.",
+"You inspire me more than you know.",
+"You are stronger than every challenge you face.",
+"Your laugh is my favorite sound.",
+"You deserve love in its purest form.",
+"You light up every room you enter.",
+"I admire your courage every single day.",
+"You are growing more beautiful inside and out.",
+"Your heart is your greatest strength.",
+"I believe in all your dreams.",
+"You make ordinary days magical.",
+"Your happiness means everything to me.",
+"You are enough exactly as you are.",
+"The world is lucky to have you.",
+"Your determination inspires me deeply.",
+"You handle life with such grace.",
+"Your presence feels like home.",
+"You deserve endless success and peace.",
+"Your positivity spreads everywhere.",
+"You are becoming unstoppable.",
+"I love how genuine you are.",
+"Your confidence shines beautifully.",
+"You make life sweeter.",
+"You deserve all your dreams coming true.",
+"Your strength amazes me daily.",
+"You are beautifully unique.",
+"Your heart is pure gold.",
+"You make my life better.",
+"You inspire kindness in others.",
+"Your growth is beautiful to watch.",
+"You deserve calm and happiness.",
+"You are capable of great things.",
+"Your spirit is powerful.",
+"You glow differently when you smile.",
+"You deserve to feel proud always.",
+"You make everything lighter.",
+"Your love makes me stronger.",
+"You are a blessing in my life.",
+"You deserve peace in your heart.",
+"Your dreams truly matter.",
+"You make every moment special.",
+"You are stronger than yesterday.",
+"Your kindness never goes unnoticed.",
+"You deserve success and joy.",
+"You make challenges look easy.",
+"You inspire confidence.",
+"Your heart leads with love.",
+"You deserve soft and happy days.",
+"You are growing beautifully.",
+"Your energy feels warm and comforting.",
+"You make life feel exciting.",
+"You deserve endless smiles.",
+"You shine naturally without trying.",
+"You inspire hope in others.",
+"You are braver than you think.",
+"Your happiness is important to me.",
+"You make the future brighter.",
+"You deserve unconditional love.",
+"You are becoming your best self.",
+"You are my favorite person in this world."
+];
+
+const numbersDiv=document.getElementById("numbers");
+const wishBox=document.getElementById("wishBox");
+
+for(let i=1;i<=64;i++){
+    let btn=document.createElement("button");
+    btn.innerText=i;
+    btn.onclick=function(){
+        wishBox.innerText=wishes[i-1];
+        window.scrollTo({ top: wishBox.offsetTop-50, behavior: 'smooth' });
+    };
+    numbersDiv.appendChild(btn);
+}
+
+function showPhotos(){
+    document.getElementById("photosSection").style.display="block";
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+}
+
+const images=document.querySelectorAll(".photo-grid img");
+const fullscreen=document.getElementById("fullscreen");
+const fullImg=document.getElementById("fullImg");
+
+images.forEach(img=>{
+    img.onclick=function(){
+        fullscreen.style.display="flex";
+        fullImg.src=this.src;
+    }
+});
+
+function closeFullscreen(){
+    fullscreen.style.display="none";
+}
+
+</script>
+
+</body>
+</html>
